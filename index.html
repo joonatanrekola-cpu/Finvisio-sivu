@@ -313,70 +313,6 @@ footer{padding-block:56px 28px;overflow:hidden}
           <span>Valmis noin viikossa</span>
         </div>
       </div>
-
-      <div class="compare-wrap rise d4">
-        <div class="compare-cap"><span>Vedä nähdäksesi eron</span><span>Esimerkki: kuvitteellinen parturi</span></div>
-        <div class="compare" id="compare">
-          <div class="layer before" aria-hidden="true">
-            <span class="tagline">Ennen</span>
-            <div class="fb">
-              <div class="fb-cover"></div>
-              <div class="fb-head"><span class="fb-av"></span><div><b>Parturi Esimerkki</b><small>Yritys · 214 tykkääjää</small></div></div>
-              <div class="fb-post">
-                <span>AUKI TÄNÄÄN!! soita jos haluut ajan, numero löytyy jostain täältä 🙂</span>
-                <span class="blur"></span>
-                <small>3 vk sitten</small>
-              </div>
-            </div>
-          </div>
-          <div class="layer after" aria-hidden="true">
-            <span class="tagline">Jälkeen</span>
-            <div class="ex">
-              <div class="ex-nav"><b>Parturi Esimerkki</b><span>Palvelut · Hinnasto · Yhteys</span></div>
-              <div class="ex-body">
-                <div>
-                  <h4>Hiukset kuntoon Muuramen keskustassa.</h4>
-                  <p>Ajanvaraus netistä vuorokauden ympäri. Avoinna ti–la.</p>
-                  <span class="ex-btn">Varaa aika</span>
-                </div>
-                <div class="ex-list">
-                  <div><span>Hiustenleikkuu</span><span>32 €</span></div>
-                  <div><span>Parran muotoilu</span><span>20 €</span></div>
-                  <div><span>Leikkuu + parta</span><span>45 €</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <input type="range" id="compare-range" min="0" max="100" value="38" aria-label="Vertaa ennen ja jälkeen: siirrä jakajaa">
-          <span class="handle"></span>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <section class="block" id="hinta">
-    <div class="frame sec-grid">
-      <div class="sec-head">
-        <span class="kicker">Hinta</span>
-        <h2>Yksi hinta. <em class="s">Ei</em> yllätyksiä.</h2>
-      </div>
-      <div class="sec-body">
-        <div class="deal">
-          <div class="deal-price">
-            <div><span class="big">149 €</span><span class="unit">aloitus</span></div>
-            <span class="plus-sign">+</span>
-            <div><span class="big">29,90 €</span><span class="unit">kuukaudessa</span></div>
-          </div>
-          <ul class="deal-inc">
-            <li>Nettisivu, joka toimii puhelimella ja koneella</li>
-            <li>Yhteystiedot, palvelut ja Google-kartta</li>
-            <li>Päivitykset ja muutokset aina kun pyydät</li>
-            <li>Verkkotunnuksen hoito ja tietoturva</li>
-          </ul>
-          <p class="deal-note">Ilmainen luonnos ensin · Valmis noin viikossa · Irtisanomisaika 1 kk · Verkkotunnus on sinun nimissäsi <span class="ph">[alv?]</span></p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -402,20 +338,6 @@ footer{padding-block:56px 28px;overflow:hidden}
 
 <script>
 (function(){
-  /* before/after */
-  var cmp=document.getElementById('compare'), rng=document.getElementById('compare-range');
-  function set(v){ cmp.style.setProperty('--pos', v+'%'); }
-  rng.addEventListener('input',function(){ set(rng.value); });
-  set(rng.value);
-  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){ /* one gentle nudge so visitors notice it can be dragged */
-    var t0=null, touched=false;
-    rng.addEventListener('pointerdown',function(){touched=true;});
-    function nudge(ts){ if(touched) return; if(!t0) t0=ts; var p=(ts-t0)/1600; if(p>1){ set(38); rng.value=38; return; }
-      var v=38+Math.sin(p*Math.PI*2)*9*(1-p); set(v.toFixed(2)); requestAnimationFrame(nudge); }
-    setTimeout(function(){ requestAnimationFrame(nudge); },900);
-  }
-
 })();
 </script>
 
